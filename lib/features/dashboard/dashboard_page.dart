@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../core/widgets/dashboard_card.dart';
+import '../club/club_page.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -8,7 +10,7 @@ class DashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("SBC Pilot"),
+        title: const Text('SBC Pilot'),
         centerTitle: true,
       ),
       body: Padding(
@@ -17,7 +19,7 @@ class DashboardPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "Welcome Ahmed 👋",
+              'Welcome Ahmed 👋',
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -25,11 +27,10 @@ class DashboardPage extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Text(
-              "Build smarter. Save coins.",
+              'Build smarter. Save coins.',
               style: TextStyle(fontSize: 16),
             ),
             const SizedBox(height: 16),
-
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -40,22 +41,29 @@ class DashboardPage extends StatelessWidget {
                   children: [
                     DashboardCard(
                       icon: Icons.sports_soccer,
-                      title: "Build SBC",
+                      title: 'Build SBC',
                       onTap: () {},
                     ),
                     DashboardCard(
                       icon: Icons.groups,
-                      title: "My Club",
-                      onTap: () {},
+                      title: 'My Club',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ClubPage(),
+                          ),
+                        );
+                      },
                     ),
                     DashboardCard(
                       icon: Icons.rate_review,
-                      title: "Review Squad",
+                      title: 'Review Squad',
                       onTap: () {},
                     ),
                     DashboardCard(
                       icon: Icons.repeat,
-                      title: "Batch Builder",
+                      title: 'Batch Builder',
                       onTap: () {},
                     ),
                   ],
